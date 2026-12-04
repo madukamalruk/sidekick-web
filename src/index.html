@@ -102,6 +102,15 @@
     </figure>
   </section>
 
+  <section class="trust" aria-label="How Sidekick protects your data">
+    <div class="container trust-grid">
+      <article data-reveal><img src="assets/icons/trust-offline-vault.svg" width="26" height="26" alt=""><h2>On-device storage</h2><p>SQLite on native, IndexedDB on web. Zero developer servers, zero ads, zero tracking.</p></article>
+      <article data-reveal><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg><h2>PBKDF2 Lock &amp; Blur</h2><p>Salted 6-digit PIN + biometrics, 1-tap Privacy Blur, and Android FLAG_SECURE screen privacy.</p></article>
+      <article data-reveal><svg aria-hidden="true" class="icon"><use href="#i-key"/></svg><h2>Bring Your Own Key</h2><p>Core tools run 100% offline. Add your own Gemini, OpenAI, or Claude key only if you want AI helpers.</p></article>
+      <article data-reveal><img src="assets/icons/trust-audit-ledger.svg" width="26" height="26" alt=""><h2>Tamper-evident sharing</h2><p>Optional Google Sheets with append-only SHA-256 history, 2-person verify, and Drive receipts.</p></article>
+    </div>
+  </section>
+
   <section class="container section" id="features" aria-labelledby="feature-title">
     <header class="section-intro" data-reveal><h2 id="feature-title">Built for the whole Sri Lankan campus day.</h2><p>Start on Today, then switch seamlessly between money, 40 Pro Studio printables, academics, and device-level privacy controls.</p></header>
     <div class="feature-tabs" role="tablist" aria-label="Sidekick modules" data-tabs>
@@ -205,6 +214,16 @@
       </ul>
     </div>
   </section>
+
+  <section class="guide-band" id="guide" aria-labelledby="guide-title"><div class="container section">
+    <header class="section-intro" data-reveal><h2 id="guide-title">Your data starts on your device.</h2><p>There’s <strong>Rs. 0 in required cloud hosting</strong>. Budgets, IOUs, 40 Studio templates, GPA, and notes work 100% offline. External services activate only when you connect them.</p></header>
+    <ol class="flow" aria-label="How local storage, optional AI, and shared sheets work">
+      <li data-reveal><span class="flow-icon"><img src="assets/icons/trust-offline-vault.svg" alt=""></span><span class="flow-step">01 / Device</span><h3>Start offline</h3><p>Personal budgets, Quick-Copy Cards, My Gear serials, and academic records stay in SQLite or browser IndexedDB on your device.</p></li>
+      <li data-reveal><span class="flow-icon"><svg aria-hidden="true" class="icon"><use href="#i-key"/></svg></span><span class="flow-step">02 / Optional AI</span><h3>Use your own key</h3><p>When you trigger an AI helper, only your selected prompt or image goes straight from your device to Gemini, OpenAI, or Claude.</p></li>
+      <li data-reveal><span class="flow-icon"><img src="assets/icons/trust-peer-verify.svg" alt=""></span><span class="flow-step">03 / Optional sharing</span><h3>Connect your group</h3><p>Sync only the selected boarding group or club pool to your group’s Google Sheet and Drive, with 2-person verification and SHA-256 history.</p></li>
+    </ol>
+    <p class="guide-link"><a href="privacy.html">Read the privacy policy</a> <span aria-hidden="true">·</span> <a href="terms.html">Terms of use</a> <span aria-hidden="true">·</span> <a href="data-deletion.html">Manage or erase your data</a></p>
+  </div></section>
 
   </main>
 
