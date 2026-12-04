@@ -89,3 +89,39 @@ if (releaseStatus) {
 if (releaseUrl('FEEDBACK_FORM_URL')) {
   for (const status of document.querySelectorAll('[data-form-status]')) status.hidden = true;
 }
+for (const tablist of document.querySelectorAll('[data-tabs]')) {
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const title = tablist.closest('[data-phone]')?.querySelector('[data-phone-title]');
+  function showTab(selected, animate = true) {
+    if (selected.getAttribute('aria-selected') === 'true') return;
+    for (const tab of tabs) {
+      const active = tab === selected;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (panel) {
+        panel.hidden = !active;
+        panel.classList.toggle('is-active', active && animate && !motionPreference.matches);
+      }
+    }
+    if (title) title.textContent = selected.textContent.trim();
+  }
+  tablist.addEventListener('click', event => {
+    const selected = event.target.closest('[role="tab"]');
+    if (selected) showTab(selected, event.detail > 0);
+  });
+  tablist.addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+    const next = {
+      ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].focus();
+    showTab(tabs[next], false);
+  });
+}
