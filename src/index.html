@@ -1,4 +1,4 @@
-﻿<main id="main">
+<main id="main">
   <section class="hero container" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Your calm, offline operating system for <em>Sri Lankan campus life.</em></h1>
@@ -225,5 +225,30 @@
     <p class="guide-link"><a href="privacy.html">Read the privacy policy</a> <span aria-hidden="true">·</span> <a href="terms.html">Terms of use</a> <span aria-hidden="true">·</span> <a href="data-deletion.html">Manage or erase your data</a></p>
   </div></section>
 
-  </main>
-
+  <div class="container section people-grid">
+    <section class="maker" id="about" aria-labelledby="about-title" data-reveal>
+      <div class="portrait" aria-label="Geeganage Maduka Malruk"><span aria-hidden="true">MM</span><!-- Drop src/assets/maker-photo.jpg to display a portrait here. -->{{MAKER_PHOTO}}</div>
+      <div>
+        <h2 id="about-title">Built by Geeganage Maduka Malruk</h2>
+        <p class="maker-role">Electrical Engineering Undergraduate · University of Moratuwa, Sri Lanka</p>
+        <p>Crafted to replace scattered spreadsheets, scanner apps, and note files with one calm, privacy-first companion built specifically for Sri Lankan university students.</p>
+        <div class="text-links">
+          <a href="https://madukamalruk.com.lk" rel="noopener noreferrer">madukamalruk.com.lk</a>
+          <a href="https://github.com/madukamalruk" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/maduka-malruk" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title" data-reveal>
+      <svg aria-hidden="true" class="icon"><use href="#i-mail"/></svg>
+      <h2 id="contact-title">Contact &amp; Feedback</h2>
+      <p>Report a bug, request a feature, or submit a privacy/data inquiry. Include the platform you used (Android, Web PWA, or iOS) and never share NICs, bank numbers, or API keys.</p>
+      <p class="form-status" data-form-status>The direct feedback form link is pending configuration in <code>config.js</code>. Reach out via Maduka’s website below.</p>
+      <div class="text-links">
+        <a class="button secondary" data-link="FEEDBACK_FORM_URL" href="https://madukamalruk.com.lk" rel="noopener noreferrer" hidden>Open feedback form</a>
+        <a href="https://madukamalruk.com.lk" rel="noopener noreferrer">Contact via madukamalruk.com.lk</a>
+        <a href="data-deletion.html">Data deletion guide</a>
+      </div>
+    </section>
+  </div>
+</main>
