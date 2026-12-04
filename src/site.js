@@ -125,3 +125,43 @@ for (const tablist of document.querySelectorAll('[data-tabs]')) {
     showTab(tabs[next], false);
   });
 }
+const privacyToggles = [...document.querySelectorAll('[data-privacy-toggle]')];
+const secretFields = [...document.querySelectorAll('.secret')];
+const privacyStatus = document.querySelector('[data-privacy-status]');
+let masked = false;
+
+for (const field of secretFields) {
+  const val = field.querySelector('.secret-value');
+  if (!val) continue;
+  const blur = document.createElement('span');
+  blur.className = 'secret-blur';
+  blur.setAttribute('aria-hidden', 'true');
+  blur.textContent = val.textContent;
+  field.append(blur);
+}
+
+function syncBlurText(field) {
+  const val = field.querySelector('.secret-value');
+  const blur = field.querySelector('.secret-blur');
+  if (val && blur) blur.textContent = val.textContent;
+}
+
+for (const toggle of privacyToggles) {
+  toggle.addEventListener('click', () => {
+    masked = !masked;
+    for (const button of privacyToggles) {
+      button.setAttribute('aria-pressed', String(masked));
+    }
+    for (const field of secretFields) {
+      syncBlurText(field);
+      field.classList.toggle('is-masked', masked);
+      field.querySelector('.secret-value')?.setAttribute('aria-hidden', String(masked));
+      field.querySelector('.secret-mask')?.setAttribute('aria-hidden', String(!masked));
+    }
+    if (privacyStatus) {
+      privacyStatus.textContent = masked
+        ? 'Sample amounts, index, account number, and NIC hidden.'
+        : 'Sample amounts, index, account number, and NIC shown.';
+    }
+  });
+}
