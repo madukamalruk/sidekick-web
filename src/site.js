@@ -52,3 +52,40 @@ for (const link of document.querySelectorAll('.nav-links a, .footer-layout nav a
   const target = new URL(link.href);
   if (!target.hash && target.pathname === location.pathname) link.setAttribute('aria-current', 'page');
 }
+function releaseUrl(key) {
+  try {
+    const url = new URL(window.SIDEKICK_LINKS?.[key]);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    if (key === 'FEEDBACK_FORM_URL') {
+      const isForm = (url.hostname === 'docs.google.com' && url.pathname.startsWith('/forms/')) ||
+        (url.hostname === 'forms.gle' && url.pathname.length > 1);
+      if (!isForm) return null;
+    }
+    return url.href;
+  } catch { return null; }
+}
+const releaseStatus = document.getElementById('release-status');
+const pending = [];
+for (const link of document.querySelectorAll('[data-link]')) {
+  const key = link.dataset.link;
+  const url = releaseUrl(key);
+  if (url) {
+    link.href = url;
+    link.hidden = false;
+  } else if (key !== 'FEEDBACK_FORM_URL') {
+    const isAndroid = key === 'ANDROID_APK_URL';
+    pending.push(isAndroid ? 'APK' : 'web app');
+    link.addEventListener('click', () => {
+      if (!releaseStatus) return;
+      releaseStatus.textContent = isAndroid ? 'The Android APK release link is pending.' : 'The web app release link is pending.';
+      releaseStatus.focus({ preventScroll: true });
+    });
+  }
+}
+if (releaseStatus) {
+  releaseStatus.hidden = pending.length === 0;
+  if (pending.length === 1) releaseStatus.textContent = `The ${pending[0]} release link is pending.`;
+}
+if (releaseUrl('FEEDBACK_FORM_URL')) {
+  for (const status of document.querySelectorAll('[data-form-status]')) status.hidden = true;
+}
