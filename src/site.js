@@ -165,3 +165,28 @@ for (const toggle of privacyToggles) {
     }
   });
 }
+const todayModeGroup = document.querySelector('[data-today-mode]');
+if (todayModeGroup) {
+  const modeButtons = [...todayModeGroup.querySelectorAll('button[data-mode]')];
+  const heroLabel = document.querySelector('[data-today-hero-label]');
+  const heroValue = document.querySelector('[data-today-hero-value]');
+  const heroSub = document.querySelector('[data-today-hero-sub]');
+  const modeCopy = {
+    budget: { label: 'Safe-to-Spend', value: 'Rs. 601.66', mask: 'Rs. •••••', sub: 'Available today · +Rs. 5,000 income' },
+    bills: { label: 'Bills & IOUs Only', value: 'Rs. 14,500.00', mask: 'Rs. ••••••••', sub: '2 fixed bills due soon · IOU +Rs. 450' },
+  };
+  todayModeGroup.addEventListener('click', event => {
+    const btn = event.target.closest('button[data-mode]');
+    if (!btn) return;
+    const data = modeCopy[btn.dataset.mode];
+    if (!data) return;
+    for (const b of modeButtons) b.setAttribute('aria-pressed', String(b === btn));
+    if (heroLabel) heroLabel.textContent = data.label;
+    if (heroValue) {
+      heroValue.querySelector('.secret-value').textContent = data.value;
+      heroValue.querySelector('.secret-mask').textContent = data.mask;
+      syncBlurText(heroValue);
+    }
+    if (heroSub) heroSub.textContent = data.sub;
+  });
+}
