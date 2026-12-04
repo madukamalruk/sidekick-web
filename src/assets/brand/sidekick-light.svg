@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Sidekick">
+  <path fill="#285247" d="M512 0C920 0 1024 104 1024 512S920 1024 512 1024 0 920 0 512 104 0 512 0Z"/>
+  <path fill="#F7F7F5" d="M242 607 507 286h165L407 607H242Zm120 131 265-321h165L527 738H362Z"/>
+</svg>
