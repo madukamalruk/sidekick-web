@@ -1,4 +1,4 @@
-﻿const root = document.documentElement;
+const root = document.documentElement;
 const colorPreference = matchMedia('(prefers-color-scheme: dark)');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -6,8 +6,9 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 function readPreference(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
+
 function writePreference(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* ignore */ }
+  try { localStorage.setItem(key, value); } catch { /* Preferences remain active for this page. */ }
 }
 
 const themeButton = document.querySelector('[data-theme-toggle]');
@@ -48,47 +49,13 @@ if (menu && header) {
     }
   });
 }
+
 for (const link of document.querySelectorAll('.nav-links a, .footer-layout nav a')) {
   const target = new URL(link.href);
   if (!target.hash && target.pathname === location.pathname) link.setAttribute('aria-current', 'page');
 }
-function releaseUrl(key) {
-  try {
-    const url = new URL(window.SIDEKICK_LINKS?.[key]);
-    if (url.protocol !== 'https:' || url.username || url.password) return null;
-    if (key === 'FEEDBACK_FORM_URL') {
-      const isForm = (url.hostname === 'docs.google.com' && url.pathname.startsWith('/forms/')) ||
-        (url.hostname === 'forms.gle' && url.pathname.length > 1);
-      if (!isForm) return null;
-    }
-    return url.href;
-  } catch { return null; }
-}
-const releaseStatus = document.getElementById('release-status');
-const pending = [];
-for (const link of document.querySelectorAll('[data-link]')) {
-  const key = link.dataset.link;
-  const url = releaseUrl(key);
-  if (url) {
-    link.href = url;
-    link.hidden = false;
-  } else if (key !== 'FEEDBACK_FORM_URL') {
-    const isAndroid = key === 'ANDROID_APK_URL';
-    pending.push(isAndroid ? 'APK' : 'web app');
-    link.addEventListener('click', () => {
-      if (!releaseStatus) return;
-      releaseStatus.textContent = isAndroid ? 'The Android APK release link is pending.' : 'The web app release link is pending.';
-      releaseStatus.focus({ preventScroll: true });
-    });
-  }
-}
-if (releaseStatus) {
-  releaseStatus.hidden = pending.length === 0;
-  if (pending.length === 1) releaseStatus.textContent = `The ${pending[0]} release link is pending.`;
-}
-if (releaseUrl('FEEDBACK_FORM_URL')) {
-  for (const status of document.querySelectorAll('[data-form-status]')) status.hidden = true;
-}
+
+/* Tabbed Phone & Feature Sections */
 for (const tablist of document.querySelectorAll('[data-tabs]')) {
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
   const title = tablist.closest('[data-phone]')?.querySelector('[data-phone-title]');
@@ -125,6 +92,8 @@ for (const tablist of document.querySelectorAll('[data-tabs]')) {
     showTab(tabs[next], false);
   });
 }
+
+/* Public Privacy Blur across Phone & Wallet Cards */
 const privacyToggles = [...document.querySelectorAll('[data-privacy-toggle]')];
 const secretFields = [...document.querySelectorAll('.secret')];
 const privacyStatus = document.querySelector('[data-privacy-status]');
@@ -165,6 +134,8 @@ for (const toggle of privacyToggles) {
     }
   });
 }
+
+/* Interactive Today Mode Switch (Safe-to-Spend vs Bills & IOUs Only) */
 const todayModeGroup = document.querySelector('[data-today-mode]');
 if (todayModeGroup) {
   const modeButtons = [...todayModeGroup.querySelectorAll('button[data-mode]')];
@@ -172,13 +143,24 @@ if (todayModeGroup) {
   const heroValue = document.querySelector('[data-today-hero-value]');
   const heroSub = document.querySelector('[data-today-hero-sub]');
   const modeCopy = {
-    budget: { label: 'Safe-to-Spend', value: 'Rs. 601.66', mask: 'Rs. •••••', sub: 'Available today · +Rs. 5,000 income' },
-    bills: { label: 'Bills & IOUs Only', value: 'Rs. 14,500.00', mask: 'Rs. ••••••••', sub: '2 fixed bills due soon · IOU +Rs. 450' },
+    budget: {
+      label: 'Safe-to-Spend',
+      value: 'Rs. 601.66',
+      mask: 'Rs. •••••',
+      sub: 'Available today · +Rs. 5,000 income',
+    },
+    bills: {
+      label: 'Bills & IOUs Only',
+      value: 'Rs. 14,500.00',
+      mask: 'Rs. ••••••••',
+      sub: '2 fixed bills due soon · IOU +Rs. 450',
+    },
   };
   todayModeGroup.addEventListener('click', event => {
     const btn = event.target.closest('button[data-mode]');
     if (!btn) return;
-    const data = modeCopy[btn.dataset.mode];
+    const mode = btn.dataset.mode;
+    const data = modeCopy[mode];
     if (!data) return;
     for (const b of modeButtons) b.setAttribute('aria-pressed', String(b === btn));
     if (heroLabel) heroLabel.textContent = data.label;
@@ -190,6 +172,8 @@ if (todayModeGroup) {
     if (heroSub) heroSub.textContent = data.sub;
   });
 }
+
+/* Interactive Ledger < Month > Switcher */
 const monthNav = document.querySelector('[data-month-nav]');
 if (monthNav) {
   const months = [
@@ -214,6 +198,8 @@ if (monthNav) {
     if (ledgerSub) ledgerSub.textContent = m.sub;
   });
 }
+
+/* Tactile Micro-Tilt on Interactive Wallet Pass Cards (Desktop fine pointer, reduced-motion safe) */
 if (finePointer.matches && !motionPreference.matches) {
   for (const card of document.querySelectorAll('.wallet')) {
     card.addEventListener('pointermove', event => {
@@ -228,6 +214,7 @@ if (finePointer.matches && !motionPreference.matches) {
   }
 }
 
+/* 1-Tap Copy Feedback */
 const copyStatus = document.querySelector('[data-copy-status]');
 for (const button of document.querySelectorAll('[data-copy]')) {
   const label = button.querySelector('span');
@@ -254,6 +241,48 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     }
   });
 }
+
+/* Release Links from config.js */
+function releaseUrl(key) {
+  try {
+    const url = new URL(window.SIDEKICK_LINKS?.[key]);
+    if (url.protocol !== 'https:' || url.username || url.password) return null;
+    if (key === 'FEEDBACK_FORM_URL') {
+      const isForm = (url.hostname === 'docs.google.com' && url.pathname.startsWith('/forms/')) ||
+        (url.hostname === 'forms.gle' && url.pathname.length > 1);
+      if (!isForm) return null;
+    }
+    return url.href;
+  } catch { return null; }
+}
+
+const releaseStatus = document.getElementById('release-status');
+const pending = [];
+for (const link of document.querySelectorAll('[data-link]')) {
+  const key = link.dataset.link;
+  const url = releaseUrl(key);
+  if (url) {
+    link.href = url;
+    link.hidden = false;
+  } else if (key !== 'FEEDBACK_FORM_URL') {
+    const isAndroid = key === 'ANDROID_APK_URL';
+    pending.push(isAndroid ? 'APK' : 'web app');
+    link.addEventListener('click', () => {
+      if (!releaseStatus) return;
+      releaseStatus.textContent = isAndroid ? 'The Android APK release link is pending.' : 'The web app release link is pending.';
+      releaseStatus.focus({ preventScroll: true });
+    });
+  }
+}
+if (releaseStatus) {
+  releaseStatus.hidden = pending.length === 0;
+  if (pending.length === 1) releaseStatus.textContent = `The ${pending[0]} release link is pending.`;
+}
+if (releaseUrl('FEEDBACK_FORM_URL')) {
+  for (const status of document.querySelectorAll('[data-form-status]')) status.hidden = true;
+}
+
+/* Bilingual Legal Language Switch */
 const languageButtons = [...document.querySelectorAll('[data-language]')];
 if (languageButtons.length) {
   const translations = [...document.querySelectorAll('[data-translation]')];
@@ -267,5 +296,25 @@ if (languageButtons.length) {
       setLanguage(button.dataset.language);
       writePreference('sidekick-legal-language', button.dataset.language);
     });
+  }
+}
+
+/* Scroll Reveals — never flicker above-fold content */
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const targets = [...document.querySelectorAll('[data-reveal]')];
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('reveal-ready');
+      entry.target.classList.add('reveal-shown');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: 0.12 });
+
+  for (const element of targets) {
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) continue;
+    element.classList.add('reveal-ready');
+    reveal.observe(element);
   }
 }
