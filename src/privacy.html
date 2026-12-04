@@ -1,1 +1,116 @@
-﻿<main id="main" class="container legal"><h1>Privacy Policy</h1><p>Pending legal slice.</p></main>
+<main id="main" class="container legal">
+  {{LEGAL_TOOLS}}
+  <article lang="en" data-translation>
+    <h1>Privacy Policy</h1>
+    <p class="legal-meta">Sidekick · Effective December 3, 2026</p>
+    <p class="legal-intro">Sidekick is a local-first companion app built so your personal campus data stays on your device. Sidekick has no user accounts, no developer-hosted backend database, no advertising, and no third-party analytics or crash-reporting SDKs.</p>
+
+    <section>
+      <h2>1. Data stored locally on your device</h2>
+      <ul>
+        <li><strong>Money &amp; Group Records:</strong> personal budgets (allowance, expenses, irregular income), fixed monthly bills, Friends &amp; Projects IOUs (<span lang="si">ණය පොත</span>), boarding and trip splits, weekly chores rosters, and isolated club/trip pools.</li>
+        <li><strong>My Quick-Copy Cards:</strong> details you enter voluntarily, including full name, initials, student index/registration number, NIC, university/personal email, boarding/home addresses, offline bank account details, academic/ACA URLs, and exam hall cards.</li>
+        <li><strong>Academics &amp; Studio Data:</strong> GPA/CGPA modules and custom university scales, weekly timetables, Class Change Cards, attendance logs, exam schedules, notes, to-dos, Share-Sheet Module Shelf files and Board Snaps, My Gear Vault items (including private serial numbers), Studio drafts, and scanned documents.</li>
+        <li><strong>Security &amp; Preferences:</strong> app settings, salted PBKDF2-HMAC-SHA256 PIN hash, biometric lock preference, Screen Privacy (<code>FLAG_SECURE</code>) preference, and optional API keys you add.</li>
+      </ul>
+      <p>Sidekick stores structured records in SQLite on Android/iOS and IndexedDB/OPFS via <code>sqlite3.wasm</code> on Web. The developer never receives or reads your local records during normal app use.</p>
+    </section>
+
+    <section>
+      <h2>2. Permissions &amp; platform security</h2>
+      <ul>
+        <li><strong>Minimal Permissions:</strong> Android requests only <code>INTERNET</code> (for optional BYOK AI, Google Sync, and feedback links you open) and <code>USE_BIOMETRIC</code> (if you enable biometric unlock). Camera or gallery files are accessed only when you explicitly capture or pick a photo for Scan-to-PDF, Form Photo Resizer, My Gear, Timetable Photo Import, or Drive receipts.</li>
+        <li><strong>Android Backup &amp; Network Hardening:</strong> Automatic cloud backup and device-to-device data extraction are disabled (<code>android:allowBackup="false"</code>, <code>fullBackupContent="false"</code>), and cleartext HTTP traffic is blocked (<code>usesCleartextTraffic="false"</code>).</li>
+        <li><strong>Key Storage:</strong> On Android and iOS, your PIN hash and optional BYOK AI keys are stored in hardware-backed/OS-protected storage (<code>flutter_secure_storage</code> using Android Keystore / iOS Keychain). On Web, BYOK keys and lock state stay strictly in active tab memory (RAM) and are never written to <code>localStorage</code> or IndexedDB.</li>
+        <li><strong>On-Screen Privacy:</strong> Public Privacy Blur hides monetary values, NICs, index numbers, and bank numbers on screen; Android Screen Privacy (<code>FLAG_SECURE</code>) blocks screenshots and masks Recent Apps previews.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Optional services you choose to connect</h2>
+      <ul>
+        <li><strong>Bring Your Own Key (BYOK) AI:</strong> Only when you enter your own API key and invoke an AI helper (e.g., Smart Expense Entry, Photo-to-Timetable, LinkedIn PDF parser, CV wording polish, or caption drafting), only the specific text, image, or file you choose is sent directly from your device over HTTPS to your selected provider (Google AI Studio / Gemini, OpenAI, or Anthropic / Claude) under that provider’s terms and privacy policy. Private serial numbers in My Gear Vault are excluded from Lost &amp; Found AI prompts. Remove your key in Settings at any time to stop all requests.</li>
+        <li><strong>Shared Google Sheets &amp; Drive Sync:</strong> Only if you explicitly connect a specific Boarding Profile or Group Pool via Google Sign-In, only that group’s bills, payments, peer verifications, SHA-256 audit hashes, and optional receipt links are written to your group’s own Google Sheet (<code>spreadsheets</code> scope) and Google Drive (<code>drive.file</code> scope, limited to files created by Sidekick). Personal budgets, personal IOUs, Quick-Copy Cards, NIC, bank details, notes, exams, Module Shelf files, and BYOK keys are strictly excluded and never leave your device.</li>
+        <li><strong>Voluntary Feedback:</strong> Opening the feedback form launches a Google Form only when you tap it and sends only what you type. Do not enter NICs, bank numbers, passwords, or API keys in feedback submissions.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Retention, backups &amp; your rights (Sri Lanka PDPA No. 9 of 2022)</h2>
+      <p>Sidekick retains local data on your device until you edit it, delete it, uninstall the app, or trigger a full reset. Exported <code>.json</code> and <code>.csv</code> backups (which intentionally exclude PINs, API keys, and OAuth tokens) stay wherever you choose to save them.</p>
+      <p>In alignment with Sri Lanka’s <a href="https://dpa.gov.lk/guidelines" rel="noopener noreferrer">Personal Data Protection Act, No. 9 of 2022</a> and Play Store / App Store privacy standards:</p>
+      <ul>
+        <li><strong>Access &amp; Portability:</strong> Export all local tables anytime in <strong>Settings → Local Data &amp; Backup</strong> as <code>.json</code> or <code>.csv</code>.</li>
+        <li><strong>Correction:</strong> Edit any local record directly; shared Google Sheet audit entries are append-only and corrected via <code>ADJUSTMENT</code> or <code>REVERSAL</code> rows with full history preserved.</li>
+        <li><strong>Right to Erasure:</strong> Use <strong>Settings → Local Data &amp; Backup → Erase All Local Data &amp; Reset App</strong> to atomically wipe all local tables, delete every secure-store key, sign out Google, and scrub SQLite free pages with <code>VACUUM</code>. See <a href="data-deletion.html">Data Deletion &amp; Safety</a> for full instructions including revoking Google access.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Children’s privacy</h2>
+      <p>Sidekick is designed for university students and adult learners. We do not knowingly collect personal data from children under 13 (or the minimum age required by applicable local law) on any developer server.</p>
+    </section>
+
+    <section>
+      <h2>6. Developer &amp; privacy contact</h2>
+      <p><strong>Geeganage Maduka Malruk</strong> (Sri Lanka) is the developer of Sidekick. For privacy questions or deletion of voluntary feedback submissions, use the <a href="index.html#contact">Sidekick Contact &amp; Feedback section</a> or <a href="https://madukamalruk.com.lk" rel="noopener noreferrer">madukamalruk.com.lk</a>.</p>
+    </section>
+  </article>
+
+  <article lang="si" data-translation hidden>
+    <h1>පෞද්ගලිකත්ව ප්‍රතිපත්තිය</h1>
+    <p class="legal-meta">Sidekick · බලපැවැත්වෙන දිනය: 2026 දෙසැම්බර් 3</p>
+    <p class="legal-intro">Sidekick යනු ඔබේ පෞද්ගලික විශ්වවිද්‍යාල දත්ත ඔබේම උපාංගය තුළ සුරක්ෂිතව තබා ගැනීම සඳහා නිර්මාණය කළ local-first යෙදුමකි. මෙහි පරිශීලක ගිණුම්, සංවර්ධකයා පවත්වාගෙන යන සේවාදායක (servers), දැන්වීම් හෝ භාවිත විශ්ලේෂණ (analytics/crash-reporting) කිසිවක් නොමැත.</p>
+
+    <section>
+      <h2>1. ඔබේ උපාංගයේම ගබඩා වන දත්ත</h2>
+      <ul>
+        <li><strong>මුදල් හා කණ්ඩායම් වාර්තා:</strong> පෞද්ගලික අයවැය (මාසික දීමනාව, වියදම්, අමතර ආදායම්), ස්ථාවර මාසික බිල්පත්, මිතුරන් හා ව්‍යාපෘති ණය පොත, බෝඩිං හා චාරිකා වියදම් බෙදීම්, සතිපතා වැඩ මුර සටහන් සහ වෙන් කළ සංගම් හෝ චාරිකා අරමුදල්.</li>
+        <li><strong>My Quick-Copy Cards:</strong> ඔබ ස්වේච්ඡාවෙන් ඇතුළත් කරන සම්පූර්ණ නම, ශිෂ්‍ය අංකය, ජාතික හැඳුනුම්පත් අංකය (NIC), විශ්වවිද්‍යාල හා පෞද්ගලික ඊමේල්, බෝඩිං හා නිවසේ ලිපින, බැංකු ගිණුම් විස්තර, අධ්‍යයන සබැඳි (ACA links) සහ විභාග ශාලා කාඩ්පත්.</li>
+        <li><strong>අධ්‍යයන සහ Studio දත්ත:</strong> GPA/CGPA ලකුණු හා විශ්වවිද්‍යාල පරිමාණ, සතිපතා කාලසටහන්, පන්ති වෙනස්වීම් (Class Change Cards), පැමිණීමේ වාර්තා, විභාග දින, සටහන්, කළ යුතු වැඩ, Module Shelf ගොනු සහ Board Snap ඡායාරූප, My Gear Vault උපකරණ (පෞද්ගලික අනුක්‍රමික අංක ඇතුළුව), Studio කෙටුම්පත් සහ ස්කෑන් කළ ලේඛන.</li>
+        <li><strong>ආරක්ෂාව හා සැකසුම්:</strong> යෙදුම් මනාප, salt සහිත PBKDF2-HMAC-SHA256 PIN අගය, ජෛවමිතික අගුළු සැකසුම්, Screen Privacy (<code>FLAG_SECURE</code>) තේරීම සහ ඔබ එක් කරන විකල්ප API යතුරු.</li>
+      </ul>
+      <p>Android සහ iOS උපාංගවල SQLite මඟින් ද, වෙබ් යෙදුමේ IndexedDB/OPFS (<code>sqlite3.wasm</code>) මඟින් ද දත්ත ගබඩා වේ. සාමාන්‍ය භාවිතයේදී ඔබේ දේශීය වාර්තා සංවර්ධකයාට කිසිසේත්ම නොලැබේ.</p>
+    </section>
+
+    <section>
+      <h2>2. යෙදුම් අවසර සහ උපාංග ආරක්ෂාව</h2>
+      <ul>
+        <li><strong>අවම අවසර (Minimal Permissions):</strong> Android යෙදුම ඉල්ලන්නේ <code>INTERNET</code> (ඔබ තෝරන BYOK AI, Google Sync හෝ ප්‍රතිචාර සබැඳි සඳහා) සහ <code>USE_BIOMETRIC</code> (ඔබ ජෛවමිතික අගුළු දැමීම සක්‍රිය කළහොත් පමණි) යන අවසර පමණි. කැමරාව හෝ ගැලරිය භාවිත වන්නේ ඔබ Scan-to-PDF, Photo Resizer, My Gear, Timetable Photo Import හෝ රිසිට්පත් සඳහා රූපයක් තෝරන අවස්ථාවලදී පමණි.</li>
+        <li><strong>Android උපස්ථ හා ජාල ආරක්ෂාව:</strong> ස්වයංක්‍රීය ක්ලවුඩ් උපස්ථ (<code>android:allowBackup="false"</code>) සහ සංකේතනය නොකළ HTTP සම්බන්ධතා (<code>usesCleartextTraffic="false"</code>) සම්පූර්ණයෙන්ම අක්‍රිය කර ඇත.</li>
+        <li><strong>යතුරු සුරැකීම:</strong> Android හා iOS මත PIN අගය සහ BYOK AI යතුරු ආරක්ෂිත යතුරු ගබඩාවේ (Android Keystore / iOS Keychain) සුරැකේ. වෙබ් යෙදුමේදී ඒවා පවතින්නේ සක්‍රිය බ්‍රවුසර ටැබයේ මතකයේ (RAM) පමණි; <code>localStorage</code> හෝ IndexedDB තුළ ගබඩා නොවේ.</li>
+        <li><strong>තිර ආරක්ෂාව:</strong> Public Privacy Blur මඟින් මුදල් අගයන්, NIC, ශිෂ්‍ය අංක සහ බැංකු අංක තිරයේදී ආවරණය කරයි; Android <code>FLAG_SECURE</code> මඟින් screenshot ගැනීම සහ Recent Apps පෙරදසුන් අවහිර කරයි.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. ඔබේ කැමැත්තෙන් සම්බන්ධ කරන බාහිර සේවා</h2>
+      <ul>
+        <li><strong>BYOK AI (ඔබේම API යතුර):</strong> ඔබ API යතුරක් ඇතුළත් කර AI සහායක මෙවලමක් භාවිත කළ විට පමණක්, ඔබ තෝරා දෙන පෙළ, රූපය හෝ ගොනුව HTTPS හරහා කෙලින්ම Google Gemini, OpenAI හෝ Anthropic Claude වෙත යොමු කෙරේ. එම දත්ත අදාළ සැපයුම්කරුගේ නියම යටතේ හැසිරවේ. My Gear Vault හි පෞද්ගලික අනුක්‍රමික අංක කිසිවිටෙක Lost &amp; Found AI වෙත නොයවයි. ඉදිරි ඉල්ලීම් නැවැත්වීමට Settings තුළින් යතුර ඉවත් කළ හැක.</li>
+        <li><strong>හවුල් Google Sheets සහ Drive සමමුහුර්තකරණය:</strong> ඔබ විශේෂිත බෝඩිං හෝ සංගම් කණ්ඩායමක් Google Sign-In හරහා සම්බන්ධ කළහොත් පමණක්, එම කණ්ඩායමේ බිල්පත්, ගෙවීම්, දෙදෙනෙකුගේ සත්‍යාපන (2-person verification), SHA-256 විගණන අගයන් සහ රිසිට් සබැඳි එම කණ්ඩායමේම Google Sheet (<code>spreadsheets</code>) සහ Drive (<code>drive.file</code> — Sidekick මඟින් සාදන ගොනු සඳහා පමණි) වෙත ලියවේ. පෞද්ගලික අයවැය, ණය පොත, Quick-Copy Cards, NIC, බැංකු විස්තර, සටහන්, විභාග සහ API යතුරු කිසිවිටෙක කණ්ඩායම් Sheet එකට යොමු නොවේ.</li>
+        <li><strong>ස්වේච්ඡා ප්‍රතිචාර (Feedback):</strong> ඔබ විසින් Google Form එක විවෘත කර යොමු කරන තොරතුරු පමණක් ගැටලු විසඳීම සඳහා Google සහ සංවර්ධකයාට ලැබේ. ප්‍රතිචාර තුළ NIC, බැංකු විස්තර හෝ API යතුරු ඇතුළත් නොකරන්න.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. දත්ත රඳවා තැබීම සහ ශ්‍රී ලංකා PDPA අයිතිවාසිකම් (2022 අංක 9)</h2>
+      <p>ඔබ දත්ත සංස්කරණය කරන, මකා දමන, යෙදුම ඉවත් කරන හෝ යළි සකසන තෙක් දේශීය වාර්තා ඔබේ උපාංගයේ පවතී. අපනයනය කළ <code>.json</code> සහ <code>.csv</code> උපස්ථ ගොනු (මේවාට PIN හෝ API යතුරු ඇතුළත් නොවේ) ඔබ සුරැකූ ස්ථානවල පවතී.</p>
+      <p>සංශෝධිත <a href="https://dpa.gov.lk/guidelines" rel="noopener noreferrer">2022 අංක 9 දරන ශ්‍රී ලංකා පුද්ගලික දත්ත ආරක්ෂණ පනත (PDPA)</a> සහ App Store / Play Store ප්‍රමිතීන්ට අනුකූලව ඔබට පහත අයිතිවාසිකම් හිමි වේ:</p>
+      <ul>
+        <li><strong>ප්‍රවේශය හා රැගෙන යාම (Access &amp; Portability):</strong> <strong>Settings → Local Data &amp; Backup</strong> මඟින් ඕනෑම වේලාවක සියලුම දේශීය දත්ත <code>.json</code> හෝ <code>.csv</code> ලෙස අපනයනය කළ හැක.</li>
+        <li><strong>නිවැරදි කිරීම:</strong> යෙදුම තුළ දේශීය වාර්තා සංස්කරණය කළ හැක. හවුල් Sheet විගණන වාර්තා මකා දැමිය නොහැකි අතර ඉතිහාසය සුරැකෙන පරිදි <code>ADJUSTMENT</code> හෝ <code>REVERSAL</code> සටහන් ලෙස නිවැරදි කෙරේ.</li>
+        <li><strong>මකා දැමීමේ අයිතිය (Right to Erasure):</strong> <strong>Settings → Local Data &amp; Backup → Erase All Local Data &amp; Reset App</strong> තේරීමෙන් සියලු දේශීය වගු, ආරක්ෂිත යතුරු සහ Google සම්බන්ධතා මකා SQLite නිදහස් පිටු <code>VACUUM</code> මඟින් සම්පූර්ණයෙන්ම පිරිසිදු කෙරේ. සම්පූර්ණ පියවර සඳහා <a href="data-deletion.html">දත්ත මකා දැමීම සහ ආරක්ෂාව</a> බලන්න.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. ළමා පෞද්ගලිකත්වය</h2>
+      <p>Sidekick නිර්මාණය කර ඇත්තේ විශ්වවිද්‍යාල සිසුන් සහ වැඩිහිටි පරිශීලකයන් සඳහාය. අදාළ නීතිය යටතේ අවම වයස් සීමාවට අඩු දරුවන්ගේ පෞද්ගලික දත්ත කිසිදු සංවර්ධක සේවාදායකයක රැස් කිරීමක් සිදු නොකෙරේ.</p>
+    </section>
+
+    <section>
+      <h2>6. සංවර්ධකයා සහ සම්බන්ධතා</h2>
+      <p>Sidekick හි සංවර්ධකයා ශ්‍රී ලංකාවේ <strong>ගීගනගේ මධුක මල්රුක්</strong> වේ. පෞද්ගලිකත්ව විමසීම් හෝ යොමු කළ ප්‍රතිචාර මකා දැමීමේ ඉල්ලීම් සඳහා <a href="index.html#contact">Sidekick සම්බන්ධතා සහ ප්‍රතිචාර කොටස</a> හෝ <a href="https://madukamalruk.com.lk" rel="noopener noreferrer">madukamalruk.com.lk</a> භාවිත කරන්න.</p>
+    </section>
+  </article>
+</main>
