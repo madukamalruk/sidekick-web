@@ -47,8 +47,26 @@
               <div class="phone-row phone-next"><div><small>Up next</small><strong>Power electronics lab</strong></div><time datetime="11:00">11:00 AM</time></div>
             </div>
 
-                        <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-ledger" aria-labelledby="demo-tab-ledger" hidden><div class="phone-metric"><span>Ledger</span><strong class="metric secret"><span class="secret-value">Rs. 601.66</span><span class="secret-mask" aria-hidden="true">Rs. •••••</span></strong></div></div>
-            <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-studio" aria-labelledby="demo-tab-studio" hidden><div class="phone-metric"><span>Studio</span><strong class="metric compact">40 Templates</strong></div></div>
+            <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-ledger" aria-labelledby="demo-tab-ledger" hidden>
+              <div class="phone-metric">
+                <div class="phone-metric-head">
+                  <span>Personal budget</span>
+                  <div class="month-nav" role="group" aria-label="Switch month" data-month-nav>
+                    <button type="button" data-dir="prev" aria-label="Previous month"><svg aria-hidden="true" class="icon"><use href="#i-chevron-left"/></svg></button>
+                    <span data-month-label>October</span>
+                    <button type="button" data-dir="next" aria-label="Next month"><svg aria-hidden="true" class="icon"><use href="#i-chevron-right"/></svg></button>
+                  </div>
+                </div>
+                <strong class="metric secret" data-ledger-value><span class="secret-value">Rs. 601.66</span><span class="secret-mask" aria-hidden="true">Rs. •••••</span></strong>
+                <small data-ledger-sub>Safe to spend today · +Rs. 5,000 income</small>
+              </div>
+              <div class="phone-row"><img src="assets/icons/cat-canteen.svg" alt="" width="22" height="22"><div><strong>Canteen &amp; Fixed Bills</strong><small><span class="phone-negative">−Rs. 280.00</span> lunch · Rent Paid (5th)</small></div></div>
+              <div class="phone-row"><img src="assets/icons/cat-transport.svg" alt="" width="22" height="22"><div><strong lang="si">ණය පොත · Friends &amp; Projects</strong><small>Net owed to you · <span class="phone-positive secret"><span class="secret-value">+Rs. 450.00</span><span class="secret-mask" aria-hidden="true">Rs. •••••</span></span></small></div></div>
+              <div class="phone-row phone-pool"><img src="assets/icons/trust-pool-lock.svg" alt="" width="22" height="22"><div><strong>Club equipment pool</strong><small>Never mixes with your money</small></div></div>
+              <div class="phone-row"><img src="assets/icons/trust-audit-ledger.svg" alt="" width="22" height="22"><div><strong>Boarding Shared Sheet</strong><small>Append-only · SHA-256 · 2-person verify</small></div></div>
+            </div>
+
+                        <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-studio" aria-labelledby="demo-tab-studio" hidden><div class="phone-metric"><span>Studio</span><strong class="metric compact">40 Templates</strong></div></div>
             <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-academics" aria-labelledby="demo-tab-academics" hidden><div class="phone-metric"><span>Academics</span><strong class="metric">3.72</strong></div></div>
             <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-settings" aria-labelledby="demo-tab-settings" hidden><div class="phone-metric"><span>Settings</span><strong class="metric compact">Your device.</strong></div></div>
           </div>

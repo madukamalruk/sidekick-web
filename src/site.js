@@ -190,3 +190,27 @@ if (todayModeGroup) {
     if (heroSub) heroSub.textContent = data.sub;
   });
 }
+const monthNav = document.querySelector('[data-month-nav]');
+if (monthNav) {
+  const months = [
+    { name: 'September', value: 'Rs. 1,140.00', mask: 'Rs. •••••••', sub: 'Income Rs. 28,000 · Spent Rs. 15,600' },
+    { name: 'October', value: 'Rs. 601.66', mask: 'Rs. •••••', sub: 'Safe to spend today · +Rs. 5,000 income' },
+  ];
+  let monthIdx = 1;
+  const monthLabel = monthNav.querySelector('[data-month-label]');
+  const ledgerValue = document.querySelector('[data-ledger-value]');
+  const ledgerSub = document.querySelector('[data-ledger-sub]');
+  monthNav.addEventListener('click', event => {
+    const dir = event.target.closest('button[data-dir]')?.dataset.dir;
+    if (!dir) return;
+    monthIdx = (monthIdx + (dir === 'next' ? 1 : -1) + months.length) % months.length;
+    const m = months[monthIdx];
+    if (monthLabel) monthLabel.textContent = m.name;
+    if (ledgerValue) {
+      ledgerValue.querySelector('.secret-value').textContent = m.value;
+      ledgerValue.querySelector('.secret-mask').textContent = m.mask;
+      syncBlurText(ledgerValue);
+    }
+    if (ledgerSub) ledgerSub.textContent = m.sub;
+  });
+}
