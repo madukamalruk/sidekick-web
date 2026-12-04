@@ -1,0 +1,11 @@
+dist/
+.env*
+!.env.example
+.claude/settings.local.json
+__pycache__/
+.playwright-cli/
+.preview/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
