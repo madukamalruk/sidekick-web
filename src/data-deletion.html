@@ -1,1 +1,78 @@
-﻿<main id="main" class="container legal"><h1>Data Deletion &amp; Safety</h1><p>Pending legal slice.</p></main>
+<main id="main" class="container legal">
+  {{LEGAL_TOOLS}}
+  <article lang="en" data-translation>
+    <h1>Data Deletion &amp; Safety</h1>
+    <p class="legal-meta">Sidekick · Effective December 3, 2026</p>
+    <p class="legal-intro">Sidekick has no developer-hosted user accounts or cloud database. You can erase all local Sidekick data, keys, and preferences directly inside the app in seconds.</p>
+
+    <section>
+      <h2>1. Erase everything on this device (In-App Reset)</h2>
+      <ol>
+        <li>Open Sidekick and go to <strong>Settings → Local Data &amp; Backup</strong>.</li>
+        <li>If you want to keep a copy of your records, tap <strong>Export JSON Backup</strong> first and store the file safely (note: backups never contain your PIN or API keys).</li>
+        <li>Tap <strong>Erase All Local Data &amp; Reset App</strong>.</li>
+        <li>Confirm <strong>Continue</strong> and then <strong>Erase Everything</strong>. If App Lock is enabled, enter your current 6-digit PIN to authorize erasure.</li>
+        <li>Wait for the confirmation message. Sidekick atomically wipes all database tables, clears every Android Keystore / iOS Keychain secret (PIN, biometric flag, BYOK keys), signs out Google, resets Privacy Blur, and runs SQLite <code>VACUUM</code> with <code>secure_delete</code> to scrub deleted NIC, bank, and serial text from database free pages.</li>
+      </ol>
+      <p class="legal-note">In-app reset is permanent for local Sidekick data on that device. Previously exported <code>.json</code>/<code>.csv</code> files, copied clipboard text, and entries already written to a shared Google Sheet or Drive remain where you saved or shared them.</p>
+    </section>
+
+    <section>
+      <h2>2. Uninstall or clear Web PWA browser storage</h2>
+      <p>Uninstalling the Android or iOS app removes ordinary app storage. Whenever possible, run the in-app reset <strong>first</strong> so Android Keystore / iOS Keychain items and SQLite free pages are scrubbed before uninstalling. On PC Web or Safari PWA, run the in-app reset or clear Site Data / Storage for Sidekick’s origin in your browser settings (removing a home screen shortcut alone can keep browser storage). Delete any downloaded backup files manually if no longer needed.</p>
+    </section>
+
+    <section>
+      <h2>3. Disconnect Google Sheets, Drive &amp; BYOK AI keys</h2>
+      <ol>
+        <li>Open <a href="https://myaccount.google.com/connections" rel="noopener noreferrer">Google Account Third-Party Connections</a> and select <strong>Sidekick</strong>.</li>
+        <li>Choose <strong>Delete all connections you have with Sidekick</strong> (or remove access) and confirm.</li>
+        <li>To remove or manage entries already synced to a boarding Sheet or receipt images in Drive, open that Google Sheet or Drive folder directly (or contact the group’s file owner).</li>
+        <li>For BYOK AI, clear your key inside Sidekick Settings and revoke or rotate the API key in your Google AI Studio, OpenAI, or Anthropic console if you no longer wish to use it.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>4. Delete voluntary feedback submissions</h2>
+      <p>If you submitted feedback via the optional Google Form, reach out via the <a href="index.html#contact">Sidekick Contact &amp; Feedback section</a> with the approximate submission date and topic so the developer can delete the submission. Do not include NICs, bank account numbers, or API keys in your message. See the <a href="privacy.html">Privacy Policy</a> for retention details.</p>
+    </section>
+  </article>
+
+  <article lang="si" data-translation hidden>
+    <h1>දත්ත මකා දැමීම සහ ආරක්ෂාව</h1>
+    <p class="legal-meta">Sidekick · බලපැවැත්වෙන දිනය: 2026 දෙසැම්බර් 3</p>
+    <p class="legal-intro">Sidekick සඳහා සංවර්ධකයා පවත්වාගෙන යන ගිණුම් හෝ ක්ලවුඩ් දත්ත ගබඩා නොමැත. තත්පර කිහිපයක් ඇතුළත යෙදුම තුළින්ම ඔබේ සියලු දේශීය දත්ත, යතුරු සහ සැකසුම් සම්පූර්ණයෙන්ම මකා දැමිය හැක.</p>
+
+    <section>
+      <h2>1. මෙම උපාංගයේ සියලු දත්ත මැකීම (In-App Reset)</h2>
+      <ol>
+        <li>Sidekick විවෘත කර <strong>Settings → Local Data &amp; Backup</strong> වෙත පිවිසෙන්න.</li>
+        <li>ඔබේ වාර්තාවල පිටපතක් තබා ගැනීමට අවශ්‍ය නම්, පළමුව <strong>Export JSON Backup</strong> තෝරා ගොනුව ආරක්ෂිතව සුරකින්න (උපස්ථ ගොනුවල PIN හෝ API යතුරු අඩංගු නොවේ).</li>
+        <li><strong>Erase All Local Data &amp; Reset App</strong> තෝරන්න.</li>
+        <li><strong>Continue</strong> සහ ඉන්පසු <strong>Erase Everything</strong> තට්ටු කරන්න. App Lock සක්‍රිය නම් තහවුරු කිරීම සඳහා ඔබේ වත්මන් ඉලක්කම් 6 PIN අංකය ඇතුළත් කරන්න.</li>
+        <li>යළි සැකසීම අවසන් වන තෙක් රැඳී සිටින්න. මෙහිදී සියලුම දත්ත ගබඩා වගු, Android Keystore / iOS Keychain හි ඇති රහස් යතුරු (PIN, ජෛවමිතික සැකසුම්, BYOK යතුරු) සහ Google පිවිසුම් මකා දමනු ලබන අතර, මකා දැමූ NIC, බැංකු හා අනුක්‍රමික අංක පවා SQLite නිදහස් පිටුවල ඉතිරි නොවන පරිදි <code>VACUUM</code> සහ <code>secure_delete</code> මඟින් පිරිසිදු කෙරේ.</li>
+      </ol>
+      <p class="legal-note">යෙදුම තුළින් සිදු කරන මෙම මකා දැමීම එම උපාංගයේ දේශීය දත්ත සඳහා ස්ථිර වේ. කලින් අපනයනය කළ <code>.json</code>/<code>.csv</code> ගොනු, පිටපත් කළ පෙළ හෝ හවුල් Google Sheet හා Drive වෙත යැවූ සටහන් ඔබ සුරැකි හෝ බෙදාගත් ස්ථානවලම පවතී.</p>
+    </section>
+
+    <section>
+      <h2>2. යෙදුම ඉවත් කිරීම හෝ Web PWA බ්‍රවුසර දත්ත මැකීම</h2>
+      <p>Android හෝ iOS යෙදුම ඉවත් කළ විට එහි සාමාන්‍ය උපාංග ගබඩාව ඉවත් වේ. හැකි සෑම විටම යෙදුම ඉවත් කිරීමට <strong>පෙර</strong> යෙදුම තුළින්ම Erase All ක්‍රියාත්මක කරන්න; එවිට Keystore/Keychain යතුරු සහ SQLite පිටු සම්පූර්ණයෙන්ම පිරිසිදු වේ. PC Web හෝ Safari PWA භාවිතයේදී යෙදුම තුළින් යළි සකසන්න, නැතිනම් බ්‍රවුසර සැකසුම් තුළ Sidekick වෙබ් අඩවියේ Site Data මකන්න (මුල් තිරයේ අයිකනය පමණක් ඉවත් කිරීමෙන් බ්‍රවුසර දත්ත ඉතිරි විය හැක). අවශ්‍ය නැති උපස්ථ ගොනු වෙනම මකා දමන්න.</p>
+    </section>
+
+    <section>
+      <h2>3. Google Sheets, Drive සහ BYOK AI සම්බන්ධතා ඉවත් කිරීම</h2>
+      <ol>
+        <li><a href="https://myaccount.google.com/connections" rel="noopener noreferrer">Google ගිණුමේ තෙවන පාර්ශ්ව සම්බන්ධතා</a> විවෘත කර <strong>Sidekick</strong> තෝරන්න.</li>
+        <li>ප්‍රවේශය ඉවත් කිරීමේ විකල්පය තෝරා තහවුරු කරන්න.</li>
+        <li>කණ්ඩායම් Google Sheet එකකට හෝ Drive ෆෝල්ඩරයකට කලින් යැවූ සටහන් හෝ රිසිට්පත් කළමනාකරණය කිරීමට අදාළ Sheet/Drive ගොනුව විවෘත කරන්න (නැතිනම් එම ගොනුවේ හිමිකරු අමතන්න).</li>
+        <li>BYOK AI සඳහා Sidekick Settings වෙතින් යතුර මකා, අවශ්‍ය නම් Google AI Studio, OpenAI හෝ Anthropic ගිණුමෙන් එම API යතුර අවලංගු කරන්න.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>4. ස්වේච්ඡාවෙන් යොමු කළ ප්‍රතිචාර මකා දැමීම</h2>
+      <p>ඔබ Google Form හරහා ප්‍රතිචාරයක් යොමු කළේ නම්, <a href="index.html#contact">Sidekick සම්බන්ධතා සහ ප්‍රතිචාර කොටස</a> හරහා ආසන්න දිනය හා මාතෘකාව සඳහන් කර එය මකා දමන ලෙස ඉල්ලා සිටින්න. ඉල්ලීමේදී NIC, බැංකු ගිණුම් අංක හෝ API යතුරු ඇතුළත් කිරීමෙන් වළකින්න. වැඩි විස්තර සඳහා <a href="privacy.html">පෞද්ගලිකත්ව ප්‍රතිපත්තිය</a> බලන්න.</p>
+    </section>
+  </article>
+</main>

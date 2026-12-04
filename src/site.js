@@ -254,3 +254,18 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     }
   });
 }
+const languageButtons = [...document.querySelectorAll('[data-language]')];
+if (languageButtons.length) {
+  const translations = [...document.querySelectorAll('[data-translation]')];
+  function setLanguage(language) {
+    for (const article of translations) article.hidden = article.lang !== language;
+    for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  }
+  setLanguage(readPreference('sidekick-legal-language') === 'si' ? 'si' : 'en');
+  for (const button of languageButtons) {
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.language);
+      writePreference('sidekick-legal-language', button.dataset.language);
+    });
+  }
+}
