@@ -214,3 +214,43 @@ if (monthNav) {
     if (ledgerSub) ledgerSub.textContent = m.sub;
   });
 }
+if (finePointer.matches && !motionPreference.matches) {
+  for (const card of document.querySelectorAll('.wallet')) {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-4px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) scale(1.012)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  }
+}
+
+const copyStatus = document.querySelector('[data-copy-status]');
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const label = button.querySelector('span');
+  const defaultLabel = label ? label.textContent : '';
+  const symbol = button.querySelector('use');
+  let reset;
+  button.addEventListener('click', async () => {
+    const sample = button.dataset.copy;
+    const kind = button.dataset.copyLabel || defaultLabel;
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(sample);
+      if (copyStatus) copyStatus.textContent = `${kind} copied to clipboard.`;
+      if (label) label.textContent = 'Copied';
+      if (symbol) symbol.setAttribute('href', '#i-check');
+      reset = setTimeout(() => {
+        if (label) label.textContent = defaultLabel;
+        if (symbol) symbol.setAttribute('href', '#i-copy');
+      }, 1800);
+    } catch {
+      if (label) label.textContent = defaultLabel;
+      if (symbol) symbol.setAttribute('href', '#i-copy');
+      if (copyStatus) copyStatus.textContent = `Copy manually: ${sample}`;
+    }
+  });
+}

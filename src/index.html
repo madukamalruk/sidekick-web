@@ -102,5 +102,109 @@
     </figure>
   </section>
 
+  <section class="container section" id="features" aria-labelledby="feature-title">
+    <header class="section-intro" data-reveal><h2 id="feature-title">Built for the whole Sri Lankan campus day.</h2><p>Start on Today, then switch seamlessly between money, 40 Pro Studio printables, academics, and device-level privacy controls.</p></header>
+    <div class="feature-tabs" role="tablist" aria-label="Sidekick modules" data-tabs>
+      <button type="button" role="tab" id="feature-tab-today" aria-controls="feature-today" aria-selected="true"><svg aria-hidden="true" class="icon"><use href="#i-today"/></svg>Today</button>
+      <button type="button" role="tab" id="feature-tab-ledger" aria-controls="feature-ledger" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-ledger"/></svg>Ledger</button>
+      <button type="button" role="tab" id="feature-tab-studio" aria-controls="feature-studio" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-studio"/></svg>Studio</button>
+      <button type="button" role="tab" id="feature-tab-academics" aria-controls="feature-academics" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-academics"/></svg>Academics</button>
+      <button type="button" role="tab" id="feature-tab-settings" aria-controls="feature-settings" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-settings"/></svg>Settings</button>
+    </div>
+
+    <div class="feature-panel" role="tabpanel" tabindex="0" id="feature-today" aria-labelledby="feature-tab-today">
+      <article class="feature-lead">
+        <h3>Today &amp; My Quick-Copy Cards</h3>
+        <p>Toggle between <strong>Safe-to-Spend</strong> daily burn rate and <strong>Bills &amp; IOUs Only</strong> mode. Track your Moodle/LMS submission countdown and keep your Index No., NIC, university &amp; personal emails, boarding &amp; home addresses, Bank Card, and permanent Academic/ACA links a single tap away—100% offline and never synced to shared Sheets.</p>
+        <p class="panel-note">Test 1-tap copy on the cards or quick chips—and toggle Privacy Blur above to watch them mask.</p>
+        <div class="quick-copy-strip" aria-label="Sample Quick-Copy fields">
+          <button type="button" class="chip-copy" data-copy="240104M" data-copy-label="Sample Index No."><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><span>Index No.</span></button>
+          <button type="button" class="chip-copy" data-copy="200100000000" data-copy-label="Sample NIC"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><span>NIC (masked)</span></button>
+          <button type="button" class="chip-copy" data-copy="https://online.mrt.ac.lk/" data-copy-label="Sample ACA Moodle link"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><span>ACA Moodle Link</span></button>
+        </div>
+        <p class="copy-feedback" aria-live="polite" data-copy-status></p>
+      </article>
+      <div class="wallet-stack">
+        <div class="wallet-grid">
+          <article class="wallet exam-card">
+            <div class="wallet-top"><svg aria-hidden="true" class="icon"><use href="#i-academics"/></svg>EXAM HALL QUICK-CARD</div>
+            <h4>Signals &amp; Systems</h4>
+            <p>EN2090 · Index <span class="secret"><span class="secret-value">240104M</span><span class="secret-mask" aria-hidden="true">•••••••</span></span></p>
+            <div class="wallet-bottom">
+              <span>14 Oct · 9:00 AM<br>Hall B · Seat 14</span>
+              <button type="button" data-copy="Sample exam: EN2090 Signals &amp; Systems · Index 240104M · 14 Oct, 9:00 AM · Hall B" data-copy-label="Sample exam card"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><span>Copy exam</span></button>
+            </div>
+          </article>
+          <article class="wallet bank-card">
+            <div class="wallet-top"><svg aria-hidden="true" class="icon"><use href="#i-lock"/></svg>OFFLINE BANK DETAILS</div>
+            <h4>Bank Details</h4>
+            <p>Demo Bank · <span class="secret"><span class="secret-value">0000 0000 0000</span><span class="secret-mask" aria-hidden="true">•••• •••• ••••</span></span></p>
+            <div class="wallet-bottom">
+              <span>Moratuwa Branch<br>Share card</span>
+              <button type="button" data-copy="Sample bank details: Demo Bank · Moratuwa Branch · 0000 0000 0000" data-copy-label="Sample bank details"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><span>Copy details</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-panel" role="tabpanel" tabindex="0" id="feature-ledger" aria-labelledby="feature-tab-ledger" hidden>
+      <article class="feature-lead">
+        <h3>Ledger <span lang="si">මුදල් &amp; ණය පොත</span></h3>
+        <p>Exact integer-cent accounting designed for student budgets, boarding houses, and campus clubs—with strict separation between your personal money and group pools.</p>
+      </article>
+      <ul class="feature-list">
+        <li><img src="assets/icons/cat-canteen.svg" alt=""><div><strong>Personal Budget (Expense + Income)</strong><p>Switch between <em>Full Budget</em> and <em>Bills &amp; IOUs Only</em>, log expenses (<code>−Rs.</code>) and inflows like scholarships or freelance pay (<code>+Rs.</code>), and browse past months with the <code>&lt; Month &gt;</code> switcher.</p></div></li>
+        <li><img src="assets/icons/cat-transport.svg" alt=""><div><strong>Friends &amp; Projects IOU (<span lang="si">ණය පොත</span>)</strong><p>Track balances per friend or project team, settle without erasing history, share itemized WhatsApp summaries, and optionally enable <em>Also update Budget</em>.</p></div></li>
+        <li><img src="assets/icons/cat-printouts.svg" alt=""><div><strong>Monthly Fixed Bill Due Tracker</strong><p>Track recurring boarding, Wi-Fi, and data bills with monthly Paid, Due Soon, and Overdue states plus 1-tap Mark Paid with Undo.</p></div></li>
+        <li><img src="assets/icons/cat-boarding.svg" alt=""><div><strong>Boarding, Trip Splitter &amp; Chores Roster</strong><p>Save roommates once, split bills equally or custom, and copy the auto-rotating Weekly Chores Roster straight to WhatsApp.</p></div></li>
+        <li><img src="assets/icons/cat-club-pool.svg" alt=""><div><strong>Isolated Club &amp; Trip Pools <span class="badge badge-pool">Never mixes with your money</span></strong><p>Run club budgets and batch trip funds in sealed pools that never touch your Personal Budget or Safe-to-Spend math.</p></div></li>
+        <li><img src="assets/icons/trust-audit-ledger.svg" alt=""><div><strong>Shared Google Sheet Audit Ledger <span class="badge">Optional Sync</span></strong><p>Append-only sync with SHA-256 tamper detection, configurable 2-person peer verification (default Rs. 5,000+), and Drive receipt proof.</p></div></li>
+      </ul>
+    </div>
+
+    <div class="feature-panel" role="tabpanel" tabindex="0" id="feature-studio" aria-labelledby="feature-tab-studio" hidden>
+      <article class="feature-lead">
+        <h3>Studio <span class="badge">40 Pro Vector Templates</span></h3>
+        <p>Create crisp A4 printables, Moodle-ready PDFs, LinkedIn-imported CVs, and Lost &amp; Found posters 100% offline—no Canva subscription or internet needed.</p>
+      </article>
+      <ul class="feature-list">
+        <li><img src="assets/icons/tool-qr-sticker.svg" alt=""><div><strong>Lost &amp; Found Toolkit &amp; My Gear Vault</strong><p>Keep private local-only serial numbers in My Gear Vault (never leaked into public posts), print A4 QR stickers, and export English or <span lang="si">සිංහල</span> WhatsApp text, 1:1 / 9:16 PNG posters, and A4 Tear-Off Noticeboard Posters.</p></div></li>
+        <li><img src="assets/icons/tool-cover-page.svg" alt=""><div><strong>Assignment &amp; Lab Cover Page PDF</strong><p>Fill university, faculty, module, index number, and date once to generate a clean printable A4 cover sheet in seconds.</p></div></li>
+        <li><img src="assets/icons/tool-scan-pdf.svg" alt=""><div><strong>Scan-to-PDF &amp; Page Reorder (&lt; 2 MB LMS)</strong><p>Capture or pick pages, drag-and-drop to reorder, rotate 90°, and export with Moodle’s <code>&lt; 2 MB</code> target compression.</p></div></li>
+        <li><img src="assets/icons/cat-lab-components.svg" alt=""><div><strong>&lt; 200 KB Form Photo Resizer</strong><p>Crop square or passport ID photos offline and compress reliably under <code>200 KB</code> or <code>500 KB</code> upload caps.</p></div></li>
+        <li><img src="assets/icons/tool-cv-card.svg" alt=""><div><strong>Editorial CV, Business Cards &amp; Captions</strong><p>Import LinkedIn text offline into minimalist CVs and 300 dpi cards, and draft structured Facebook, Instagram, and LinkedIn event captions.</p></div></li>
+      </ul>
+    </div>
+
+    <div class="feature-panel" role="tabpanel" tabindex="0" id="feature-academics" aria-labelledby="feature-tab-academics" hidden>
+      <article class="feature-lead">
+        <h3>Academics &amp; Desk</h3>
+        <p>Know your class projection, stay safely above 80% attendance, manage daily timetable exceptions, and file shared lecture PDFs into semester folders automatically.</p>
+      </article>
+      <ul class="feature-list">
+        <li><svg aria-hidden="true" class="icon"><use href="#i-academics"/></svg><div><strong>UoM 4.0 GPA, CGPA &amp; Class Predictor</strong><p>Pre-configured with University of Moratuwa grade weights (customizable for any Sri Lankan university) and First Class / Second Upper target tracking.</p></div></li>
+        <li><svg aria-hidden="true" class="icon"><use href="#i-today"/></svg><div><strong>Timetable, Class Change Cards &amp; Photo Import</strong><p>Log dated Class Change Cards (cancelled, rescheduled, room change) without altering next week’s schedule, copy WhatsApp notices in 1 tap, or parse timetable photos with BYOK Vision AI.</p></div></li>
+        <li><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg><div><strong>80% Attendance Guard</strong><p>See exact safe misses left or classes needed to recover per module—excused absences never count against you.</p></div></li>
+        <li><svg aria-hidden="true" class="icon"><use href="#i-share"/></svg><div><strong>Share-Sheet Module Shelf &amp; Board Snap</strong><p>Share PDFs or photos from WhatsApp or Android directly into semester module shelves with timetable auto-match, or snap whiteboards in class.</p></div></li>
+        <li><svg aria-hidden="true" class="icon"><use href="#i-ledger"/></svg><div><strong>Exam Manager, Notes &amp; To-Dos</strong><p>Keep exam venues, seats, Moodle countdowns, quick notes, and categorized tasks synced to your Today tab.</p></div></li>
+      </ul>
+    </div>
+
+    <div class="feature-panel" role="tabpanel" tabindex="0" id="feature-settings" aria-labelledby="feature-tab-settings" hidden>
+      <article class="feature-lead">
+        <h3>Security, Guide &amp; Compliance</h3>
+        <p>Built for shoulder-surfing protection in crowded lecture halls and full personal control over local storage, backups, and erasure.</p>
+      </article>
+      <ul class="feature-list">
+        <li><svg aria-hidden="true" class="icon"><use href="#i-lock"/></svg><div><strong>PBKDF2 PIN &amp; Biometric App Lock</strong><p>6-digit PIN hashed with salted PBKDF2-HMAC-SHA256 in Android Keystore / iOS Keychain (RAM-only on Web), paired with biometrics and progressive lockout.</p></div></li>
+        <li><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg><div><strong>Public Privacy Blur &amp; Android FLAG_SECURE</strong><p>Mask every Rs., NIC, and bank figure in 1 tap, and enable Android Screen Privacy to block screenshots and Recent Apps previews.</p></div></li>
+        <li><svg aria-hidden="true" class="icon"><use href="#i-download"/></svg><div><strong>.json / .csv Backup &amp; Restore</strong><p>Schema-versioned JSON backup/restore and formula-safe CSV exports—strictly excluding PINs, API keys, and OAuth tokens.</p></div></li>
+        <li><svg aria-hidden="true" class="icon"><use href="#i-settings"/></svg><div><strong>Erase All Local Data &amp; Reset App</strong><p>PIN-gated double confirmation clears all records and secure-store keys and scrubs SQLite free pages via <code>VACUUM</code>.</p></div></li>
+        <li><svg aria-hidden="true" class="icon"><use href="#i-book"/></svg><div><strong>English &amp; <span lang="si">සිංහල</span> In-App Guide (?)</strong><p>100% offline contextual help sheet across every tab, including step-by-step BYOK AI and Shared Sheet setup walkthroughs.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
   </main>
 
