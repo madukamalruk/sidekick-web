@@ -15,5 +15,34 @@
         <p class="release-status" id="release-status" tabindex="-1" role="status">APK and web app release links are pending.</p>
       </div>
     </div>
+    <figure class="hero-stage" aria-label="Interactive Sidekick sample app">
+      <div class="stage-diagram" aria-hidden="true"></div>
+      <div class="phone">
+        <div class="phone-display" data-phone>
+          <div class="phone-status" aria-hidden="true"><span>9:41</span><span class="phone-camera"></span><span><svg aria-hidden="true" class="icon"><use href="#i-signal"/></svg><svg aria-hidden="true" class="icon"><use href="#i-battery"/></svg></span></div>
+          <div class="phone-title">
+            <div><span class="phone-date">MONDAY, 12 OCTOBER</span><h2 data-phone-title>Today</h2></div>
+            <button type="button" class="icon-button privacy-button" data-privacy-toggle aria-label="Privacy Blur" aria-pressed="false"><svg aria-hidden="true" class="icon eye"><use href="#i-eye"/></svg><svg aria-hidden="true" class="icon eye-off"><use href="#i-eye-off"/></svg></button>
+          </div>
+          <div class="phone-screen">
+            <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-today" aria-labelledby="demo-tab-today"><div class="phone-metric"><span>Today</span><strong class="metric">Rs. 601.66</strong></div></div>
+            <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-ledger" aria-labelledby="demo-tab-ledger" hidden><div class="phone-metric"><span>Ledger</span><strong class="metric">Rs. 601.66</strong></div></div>
+            <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-studio" aria-labelledby="demo-tab-studio" hidden><div class="phone-metric"><span>Studio</span><strong class="metric compact">40 Templates</strong></div></div>
+            <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-academics" aria-labelledby="demo-tab-academics" hidden><div class="phone-metric"><span>Academics</span><strong class="metric">3.72</strong></div></div>
+            <div class="phone-panel" role="tabpanel" tabindex="0" id="demo-settings" aria-labelledby="demo-tab-settings" hidden><div class="phone-metric"><span>Settings</span><strong class="metric compact">Your device.</strong></div></div>
+          </div>
+          <div class="phone-tabs" role="tablist" aria-label="Sample phone tabs" data-tabs>
+            <button type="button" role="tab" id="demo-tab-today" aria-controls="demo-today" aria-selected="true"><svg aria-hidden="true" class="icon"><use href="#i-today"/></svg>Today</button>
+            <button type="button" role="tab" id="demo-tab-ledger" aria-controls="demo-ledger" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-ledger"/></svg>Ledger</button>
+            <button type="button" role="tab" id="demo-tab-studio" aria-controls="demo-studio" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-studio"/></svg>Studio</button>
+            <button type="button" role="tab" id="demo-tab-academics" aria-controls="demo-academics" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-academics"/></svg>Academics</button>
+            <button type="button" role="tab" id="demo-tab-settings" aria-controls="demo-settings" aria-selected="false" tabindex="-1"><svg aria-hidden="true" class="icon"><use href="#i-settings"/></svg>Settings</button>
+          </div>
+          <div class="phone-bar" aria-hidden="true"></div>
+        </div>
+      </div>
+      <figcaption><span>Interactive preview · Sample data</span><button type="button" class="stage-toggle" data-privacy-toggle aria-pressed="false"><svg aria-hidden="true" class="icon eye"><use href="#i-eye"/></svg><svg aria-hidden="true" class="icon eye-off"><use href="#i-eye-off"/></svg>Try Privacy Blur</button></figcaption>
+      <span class="sr-only" aria-live="polite" data-privacy-status></span>
+    </figure>
   </section>
 </main>
