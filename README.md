@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="src/assets/brand/sidekick-light.svg" alt="Sidekick" width="64" height="64">
 </p>
 
@@ -15,6 +15,9 @@
   <img src="https://img.shields.io/badge/Privacy-PDPA%20%26%20Store%20Ready-285247" alt="PDPA & Store Ready">
   <img src="https://img.shields.io/badge/Languages-English%20%7C%20%E0%B7%83%E0%B7%92%E0%B6%82%E0%B7%84%E0%B6%BD-285247" alt="English | Sinhala">
 </p>
+
+
+<p align="center"><strong>Live:</strong> <a href="https://sidekick-web-cdf.pages.dev">sidekick-web-cdf.pages.dev</a> · App source: <a href="https://github.com/madukamalruk/sidekick-app">sidekick-app</a> (private)</p>
 
 ---
 
